@@ -2038,7 +2038,8 @@ terms:
     typical_ta: [dermatology]
     synonyms: ["Itch NRS", "WI-NRS", "worst itch numeric rating scale", "pruritus NRS", "itch severity",
                "Peak Pruritus NRS", "PP-NRS", "Pruritus Numerical Rating Scale", "Worst Pruritus NRS",
-               "WP-NRS", "worst itch score", "daily worst itch score"]
+               "WP-NRS", "worst itch score", "daily worst itch score", "Peak Pruritus Numeric Rating Scale",
+               "PP NRS", "Pruritus Numeric Rating Scale", "Worst Pruritus Numeric Rating Scale"]
     notes: >-
       The Worst-Itch NRS is this measurement with Derivation `worst`; its usual
       weekly average of daily scores still reads as `worst`, the more specific

@@ -611,6 +611,30 @@ terms:
     definition: "Corrects or potentiates the cystic fibrosis transmembrane conductance regulator."
     synonyms: ["cftr modulator", "cftr corrector", "cftr potentiator"]
 
+  - id: il31_inhibitor
+    label: "IL-31 pathway inhibitor"
+    inline_label: "an IL-31 pathway inhibitor"
+    kind: mechanism
+    precedence: 128
+    definition: "Blocks interleukin-31 or its receptor alpha; anti-pruritic (nemolizumab)."
+    synonyms: ["il-31 inhibitor", "anti-il-31", "il-31 receptor antagonist", "il-31ra antagonist"]
+
+  - id: pde4_inhibitor
+    label: "PDE4 inhibitor"
+    inline_label: "a PDE4 inhibitor"
+    kind: mechanism
+    precedence: 129
+    definition: "Inhibits phosphodiesterase 4, alone or with PDE3 (roflumilast, ensifentrine)."
+    synonyms: ["pde4 inhibitor", "phosphodiesterase 4 inhibitor", "pde3/pde4 inhibitor", "pde3/4 inhibitor"]
+
+  - id: tslp_inhibitor
+    label: "TSLP inhibitor"
+    inline_label: "a TSLP inhibitor"
+    kind: mechanism
+    precedence: 130
+    definition: "Blocks thymic stromal lymphopoietin (tezepelumab)."
+    synonyms: ["tslp inhibitor", "anti-tslp"]
+
   # --- mechanism: infectious disease --------------------------------------
 
   - id: antibacterial
