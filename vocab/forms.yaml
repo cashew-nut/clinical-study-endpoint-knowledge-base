@@ -151,8 +151,11 @@ terms:
       # A global assessment "score of 0 or 1" (clear or almost clear) is the standard
       # responder criterion in atopic dermatitis and psoriasis (IGA, vIGA-AD, sPGA,
       # PGA). Needs the global-assessment context, so a bare "0 or 1" does not fire.
-      - '\b(v?IGA|s?PGA|global assessment)\b[^.;]{0,80}?(score|grade|of|=|:|\))?\s*["“”'']?0["“”'']?\s*(or|/|to|-|–)\s*["“”'']?1["“”'']?(?!\d)'
+      - '\b(v?IGA|s?PGA|global assessment)\b[^.;]{0,80}?(score|grade|of|=|:|\))?\s*["“”'']?0["“”'']?(\s*\([^)]{0,20}\))?\s*(or|/|to|-|–)\s*["“”'']?1["“”'']?(?!\d)'
       - '\bclear or almost clear\b'
+      # "IGA Success", "vIGA-AD Response", "PGA responders": the global assessment's
+      # own success criterion, defined in the description.
+      - '\b(v?IGA(-AD)?|s?PGA)\)?\s+(success|response|responders?)\b'
       - '\bachievement of\b'
       - '\bachieved\b'
       - '\b(disease|symptom|seizure) control rate\b'
@@ -291,7 +294,9 @@ terms:
     # "≥50% Reduction in EASI Score" is a responder criterion, not a percent change:
     # a comparator in front of the percentage makes it a threshold.
     not_if_matches:
-      - '(≥|>=|>|at least)\s*\d+(\.\d+)?\s*(%|percent)\s*(change|reduction|increase|decrease|improvement)\b'
+      - '(≥|>=|>|at least)\s*(an?\s+)?\d+(\.\d+)?\s*(%|percent)\s*(change|reduction|increase|decrease|improvement)\b'
+      # "Percentage of Participants Achieving a 90% Reduction From Baseline in EASI (EASI 90)"
+      - '\bachiev\w*\s+(an?\s+|at least\s+(an?\s+)?)?\d+(\.\d+)?\s*(%|percent)\s*(reduction|improvement|decrease)\b'
     notes: >-
       Kept distinct from change_from_baseline because the two co-occur as separate
       endpoints in the same trial (obesity and lipid trials report both absolute and

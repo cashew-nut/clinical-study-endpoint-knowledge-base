@@ -77,7 +77,13 @@ def _conform(rules, measure, time_frame="Week 16", description=None) -> Conforme
         "Percentage of Participants With Static Physician's Global Assessment (sPGA) Score of 0 or 1 at Week 16",
         "Proportion of participants with IGA 0/1 at week 16",
         "Proportion of participants with a PGA of clear or almost clear",
+        # tralokinumab ECZTRA 1
+        "Subjects With Investigator's Global Assessment (IGA) Score of 0 (Clear) or 1 (Almost Clear) at Week 16",
         "Percentage of Participants With Eczema Area and Severity Index-50 (EASI-50) (>= 50% Reduction in EASI Score) at Week 36",
+        # upadacitinib Measure Up 1 and nemolizumab ARCADIA 2
+        "Main Study: Percentage of Participants Achieving at Least a 75% Reduction in Eczema Area and Severity Index Score (EASI 75) at Week 16",
+        "Main Study: Percentage of Participants Achieving a 90% Reduction From Baseline in EASI Score (EASI 90) at Week 16",
+        "Percentage of Participants With Investigator's Global Assessment (IGA) Success at Week 16: Intent-To-Treat (ITT) Population",
     ],
 )
 def test_global_assessment_responder_titles_are_responder_proportions(rules, measure):
