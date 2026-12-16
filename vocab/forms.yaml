@@ -141,7 +141,7 @@ terms:
       - "control rate"
     patterns:
       - '\b(objective |overall |complete |partial |durable |clinical )?response rate\b'
-      - '\bresponder\b'
+      - '\bresponders?\b'
       - '\b(proportion|percentage|percent) of (participants|patients|subjects) (who|that) (achiev|attain|reach|gain|respond|maintain|experienc\w+ improvement)'
       - '\b(proportion|percentage|percent|number) of (participants|patients|subjects) (achieving|attaining|reaching|responding)\b'
       # Window widened from 60 to 160 characters: dermatology responder titles name the
@@ -457,6 +457,12 @@ terms:
       - '\brate of\b.*\bper (patient|participant|person)[- ](year|month)\b'
       - '\b(exacerbation|bleeding|relapse|hospitali[sz]ation) rate\b'
       - '\b(ABR|AJBR|AER)\b'
+      # COPD and asthma programmes title the annualised rate without the word
+      # "annualized" or "per patient-year": "Rate of Moderate or Severe
+      # Exacerbations" (METREX, METREO), "Rate of COPD Exacerbations Requiring
+      # ED Visits". Counting events of a person, never people ("rate of
+      # participants with ..." is an incidence).
+      - '\brate of (?!(participants|patients|subjects)\b)(?:[\w/()-]+ ){0,5}(exacerbations|attacks|relapses|flares|bleeds|bleeding episodes|hospitali[sz]ations)\b'
 
   - id: annualized_rate_of_change
     label: "Annualised rate of change (slope)"
