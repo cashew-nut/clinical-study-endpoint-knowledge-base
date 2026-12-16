@@ -673,3 +673,14 @@ def test_shipped_reference_fallbacks_are_all_definitional(docs):
     }
     assert fallback_forms
     assert fallback_forms <= entailed
+
+
+def test_default_vocab_dir_falls_back_to_the_package_copy(tmp_path, monkeypatch):
+    """From a directory with no vocab/ above it, the vocabulary still resolves:
+    to the source checkout's vocab/ here, and to the copy force-included as
+    clinical_endpoints/_vocab when the package is installed as a wheel."""
+    from clinical_endpoints.vocab.loader import default_vocab_dir
+
+    monkeypatch.chdir(tmp_path)
+    found = default_vocab_dir()
+    assert (found / "measurements.yaml").is_file()

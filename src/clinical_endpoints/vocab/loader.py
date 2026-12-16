@@ -38,6 +38,7 @@ from clinical_endpoints.vocab.schema import (
     USDM_TAGS,
     USDM_TEMPLATES_FILENAME,
     VOCAB_DIRNAME,
+    PACKAGED_VOCAB_DIRNAME,
     DimensionSpec,
 )
 
@@ -66,15 +67,20 @@ class ValidationResult:
 
 
 def default_vocab_dir(start: Path | str | None = None) -> Path:
-    """Find the repo's `vocab/` directory, walking up from `start` (or cwd)."""
+    """Find the repo's `vocab/` directory, walking up from `start` (or cwd),
+    then the copy that ships inside the installed package, so a project that
+    depends on `clinical-endpoints` gets the same vocabulary."""
     here = Path(start) if start else Path.cwd()
     for candidate in (here, *here.parents):
         vocab_dir = candidate / VOCAB_DIRNAME
         if vocab_dir.is_dir():
             return vocab_dir
-    packaged = Path(__file__).resolve().parents[3] / VOCAB_DIRNAME
-    if packaged.is_dir():
-        return packaged
+    package_root = Path(__file__).resolve().parents[1]
+    # An editable or source checkout: <repo>/src/clinical_endpoints -> <repo>/vocab.
+    # An installed wheel: the copy force-included as clinical_endpoints/_vocab.
+    for packaged in (package_root.parents[1] / VOCAB_DIRNAME, package_root / PACKAGED_VOCAB_DIRNAME):
+        if packaged.is_dir():
+            return packaged
     raise VocabError(f"Could not find a {VOCAB_DIRNAME}/ directory from {here}")
 
 
