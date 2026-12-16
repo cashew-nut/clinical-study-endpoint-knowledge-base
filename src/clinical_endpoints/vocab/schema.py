@@ -6,6 +6,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 VOCAB_DIRNAME = "vocab"
+# Where the wheel carries a copy of vocab/ (pyproject force-include).
+PACKAGED_VOCAB_DIRNAME = "_vocab"
 
 
 @dataclass(frozen=True)
