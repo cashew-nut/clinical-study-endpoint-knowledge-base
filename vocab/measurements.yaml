@@ -265,7 +265,9 @@ terms:
     score_range: [0, 100]
     mcid: 4
     typical_ta: [respiratory]
-    synonyms: ["SGRQ", "St George's Respiratory Questionnaire", "SGRQ-C"]
+    synonyms: ["SGRQ", "St George's Respiratory Questionnaire", "SGRQ-C", "St. George's Respiratory Questionnaire",
+               "Saint George's Respiratory Questionnaire"]
+    patterns: ['\b(St\.?|Saint) George[’'']?s Respiratory Questionnaire\b', '\bSGRQ\b']
 
   - id: living_with_pulmonary_fibrosis_questionnaire
     label: "Living with Pulmonary Fibrosis (L-PF) questionnaire"
