@@ -144,11 +144,19 @@ terms:
       - '\bresponder\b'
       - '\b(proportion|percentage|percent) of (participants|patients|subjects) (who|that) (achiev|attain|reach|gain|respond|maintain|experienc\w+ improvement)'
       - '\b(proportion|percentage|percent|number) of (participants|patients|subjects) (achieving|attaining|reaching|responding)\b'
-      - '\b(proportion|percentage|percent) of (participants|patients|subjects) with\b[^.;]{0,60}(≥|≤|>|<|at least|or better|or worse|improvement|reduction|response)'
+      # Window widened from 60 to 160 characters: dermatology responder titles name the
+      # instrument in full before the criterion ("...With Investigator's Global
+      # Assessment (IGA) Score of "0" or "1" and Reduction From Baseline of ≥2 Points").
+      - '\b(proportion|percentage|percent) of (participants|patients|subjects) with\b[^.;]{0,160}(≥|≤|>|<|at least|or better|or worse|improvement|reduction|response)'
+      # A global assessment "score of 0 or 1" (clear or almost clear) is the standard
+      # responder criterion in atopic dermatitis and psoriasis (IGA, vIGA-AD, sPGA,
+      # PGA). Needs the global-assessment context, so a bare "0 or 1" does not fire.
+      - '\b(v?IGA|s?PGA|global assessment)\b[^.;]{0,80}?(score|grade|of|=|:|\))?\s*["“”'']?0["“”'']?\s*(or|/|to|-|–)\s*["“”'']?1["“”'']?(?!\d)'
+      - '\bclear or almost clear\b'
       - '\bachievement of\b'
       - '\bachieved\b'
       - '\b(disease|symptom|seizure) control rate\b'
-      - '\b(PASI|EASI|ACR|ASAS|SALT|VASI|IGA)\s?\d{2}\b'
+      - '\b(PASI|EASI|ACR|ASAS|SALT|VASI|IGA)\s?-?\s?\d{2}\b'
       - '(?-i:(?<![\w])(ORR|DCR|CBR|pCR|MPR|CRR|OCR|MMR|CHR|MRD)(?![\w]))'
       # A "<good outcome> rate" is a responder proportion whatever the outcome noun.
       # Round two: the wider sample is full of these ("R0 Resection Rate", "Sputum
@@ -280,6 +288,10 @@ terms:
       - "proportional change"
     patterns:
       - '\b(percent|percentage|%|relative|proportional) (change|reduction|increase|decrease)\b'
+    # "≥50% Reduction in EASI Score" is a responder criterion, not a percent change:
+    # a comparator in front of the percentage makes it a threshold.
+    not_if_matches:
+      - '(≥|>=|>|at least)\s*\d+(\.\d+)?\s*(%|percent)\s*(change|reduction|increase|decrease|improvement)\b'
     notes: >-
       Kept distinct from change_from_baseline because the two co-occur as separate
       endpoints in the same trial (obesity and lipid trials report both absolute and

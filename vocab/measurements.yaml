@@ -1963,6 +1963,26 @@ terms:
                "Palmoplantar Psoriasis Physician Global Assessment", "PGA-F", "ppIGA"]
     patterns: ['\b(s|ss|pp)?[PI]GA\b']
 
+  - id: viga_ad
+    label: "Validated Investigator Global Assessment for Atopic Dermatitis (vIGA-AD)"
+    concept: skin_disease_global_severity
+    method: clinician_rated_instrument
+    domain: efficacy
+    default_direction: decrease_is_better
+    default_scale: score_points
+    score_range: [0, 4]
+    typical_ta: [dermatology]
+    synonyms: ["vIGA-AD", "vIGA", "Validated Investigator Global Assessment for Atopic Dermatitis",
+               "Validated Investigator Global Assessment", "validated IGA"]
+    patterns: ['\bvIGA(-AD)?\b']
+    notes: >-
+      The validated five-point IGA for atopic dermatitis (Simpson et al.,
+      J Am Acad Dermatol 2020;83:839-846; further validated on the baricitinib
+      BREEZE-AD trials, Br J Dermatol 2022). Kept apart from the sponsor-specific IGA scales
+      under physicians_global_assessment_skin because regulators compare
+      response rates on the same instrument. A bare "IGA" stays generic: which
+      disease it scores comes from the trial's condition, not the title.
+
   - id: body_surface_area_involved
     label: "Body surface area involved"
     concept: skin_disease_extent
@@ -2016,7 +2036,9 @@ terms:
     score_range: [0, 10]
     mcid: 4
     typical_ta: [dermatology]
-    synonyms: ["Itch NRS", "WI-NRS", "worst itch numeric rating scale", "pruritus NRS", "itch severity"]
+    synonyms: ["Itch NRS", "WI-NRS", "worst itch numeric rating scale", "pruritus NRS", "itch severity",
+               "Peak Pruritus NRS", "PP-NRS", "Pruritus Numerical Rating Scale", "Worst Pruritus NRS",
+               "WP-NRS", "worst itch score", "daily worst itch score"]
     notes: >-
       The Worst-Itch NRS is this measurement with Derivation `worst`; its usual
       weekly average of daily scores still reads as `worst`, the more specific

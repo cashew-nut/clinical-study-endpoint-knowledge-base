@@ -139,6 +139,20 @@ easi                              responder_proportion  >=   75.0  %       1  1
 pasi                              responder_proportion  >=   90.0  %       1  1
 ```
 
+The scalar columns hold one condition, the first explicit comparator. A compound definition such
+as "IGA score of 0 or 1 and a reduction from baseline of ≥2 points" keeps every
+condition in `threshold_components`, a JSON list of
+`{kind, comparator, value, unit, sense, text}` where `kind` is `absolute`,
+`change` or `percent_change`:
+
+```sql
+SELECT measure_raw, c.kind, c.comparator, c.value, c.unit
+FROM conformed.endpoints,
+     unnest(from_json(threshold_components,
+       '[{"kind":"VARCHAR","comparator":"VARCHAR","value":"DOUBLE","unit":"VARCHAR"}]')) AS t(c)
+WHERE measurement_id = 'physicians_global_assessment_skin';
+```
+
 `exact_matches` is what separates a convention from a one-off: a threshold that
 recurs across sponsors, every one an `exact` match, is a standard (HbA1c < 7.0%
 is the ADA target). A threshold appearing once behind a `semantic` match is one
