@@ -383,6 +383,7 @@ agent_names:
   "dupilumab": il4_il13_inhibitor
   "tralokinumab": il4_il13_inhibitor
   "lebrikizumab": il4_il13_inhibitor
+  "nemolizumab": il31_inhibitor
   "tofacitinib": jak_inhibitor
   "baricitinib": jak_inhibitor
   "upadacitinib": jak_inhibitor
@@ -433,7 +434,9 @@ agent_names:
   "mepolizumab": il5_inhibitor
   "benralizumab": il5_inhibitor
   "reslizumab": il5_inhibitor
-  "tezepelumab": respiratory_agent
+  "tezepelumab": tslp_inhibitor
+  "roflumilast": pde4_inhibitor
+  "ensifentrine": pde4_inhibitor
   "ivacaftor": cftr_modulator
   "lumacaftor": cftr_modulator
   "tezacaftor": cftr_modulator
