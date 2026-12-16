@@ -33,6 +33,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/clinical_endpoints"]
 
+# Ship the vocabulary inside the wheel, so a project that depends on this
+# package (endpoint-designer) conforms against the same library.
+[tool.hatch.build.targets.wheel.force-include]
+"vocab" = "clinical_endpoints/_vocab"
+
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
