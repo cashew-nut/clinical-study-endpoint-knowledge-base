@@ -101,6 +101,7 @@ class ConformedEndpoint:
     threshold_comparator: str
     threshold_value: float
     threshold_unit: str
+    threshold_components: str | None  # JSON list: every condition of a compound criterion
     analysable: bool
 
 
@@ -207,10 +208,17 @@ def conform_row(
     )
 
     threshold_result = threshold.ThresholdResult(None, None, None)
+    threshold_components: list[threshold.ThresholdComponent] = []
     if rules.form_expects_threshold.get(form.term_id):
         threshold_result = threshold.parse_threshold(measure_raw)
         if threshold_result.value is None:
             threshold_result = threshold.parse_threshold(description_raw)
+        # The title is authoritative; a description often restates the whole
+        # scale ("0 = clear; 1 = almost clear; ...") so it is read only when the
+        # title states no criterion at all.
+        threshold_components = threshold.parse_threshold_components(measure_raw)
+        if not threshold_components:
+            threshold_components = threshold.parse_threshold_components(description_raw)
 
     return ConformedEndpoint(
         endpoint_id=row_id, nct_id=nct_id, outcome_type=outcome_type,
@@ -238,6 +246,10 @@ def conform_row(
         timepoint_extracted=json.dumps(timepoint_result.extracted) if timepoint_result.extracted else None,
         threshold_comparator=threshold_result.comparator, threshold_value=threshold_result.value,
         threshold_unit=threshold_result.unit,
+        threshold_components=(
+            json.dumps([c.as_dict() for c in threshold_components], ensure_ascii=False)
+            if threshold_components else None
+        ),
         analysable=rules.form_analysable.get(form.term_id, True),
     )
 
@@ -260,6 +272,7 @@ CREATE OR REPLACE TABLE conformed.endpoints (
     timepoint_pattern VARCHAR, timepoint_raw VARCHAR, timepoint_match_method VARCHAR,
     timepoint_extracted JSON,
     threshold_comparator VARCHAR, threshold_value DOUBLE, threshold_unit VARCHAR,
+    threshold_components JSON,
     analysable BOOLEAN,
     usdm_text VARCHAR,
     conformed_at TIMESTAMP

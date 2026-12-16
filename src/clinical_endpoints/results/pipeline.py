@@ -65,6 +65,7 @@ CREATE OR REPLACE TABLE conformed.endpoint_results (
     timepoint_pattern VARCHAR, timepoint_raw VARCHAR, timepoint_match_method VARCHAR,
     timepoint_extracted JSON,
     threshold_comparator VARCHAR, threshold_value DOUBLE, threshold_unit VARCHAR,
+    threshold_components JSON,
     analysable BOOLEAN,
     link_method VARCHAR,
     planned_endpoint_id VARCHAR,
