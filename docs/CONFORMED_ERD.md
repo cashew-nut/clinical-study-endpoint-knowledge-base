@@ -116,6 +116,7 @@ erDiagram
         VARCHAR   threshold_comparator
         DOUBLE    threshold_value
         VARCHAR   threshold_unit
+        JSON      threshold_components  "every condition of a compound criterion"
         BOOLEAN   analysable
         VARCHAR   usdm_text             "rendered USDM syntax template"
         TIMESTAMP conformed_at
