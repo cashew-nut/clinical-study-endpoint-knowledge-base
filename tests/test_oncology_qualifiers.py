@@ -119,3 +119,19 @@ def test_population_vocabularies_load(vocab_con):
 def test_kras_g12c_inhibitor_class(vocab_con):
     row = vocab_con.execute("SELECT kind, parent FROM vocab.drug_classes WHERE id = 'kras_g12c_inhibitor'").fetchone()
     assert row == ("mechanism", None)
+
+
+@pytest.mark.parametrize("text, measurement", [
+    # "EGFR" the receptor is not eGFR the kidney filtration rate.
+    ("Number of Participants With PFS Events in EGFR-mutated Participants", "tumour_burden_recist"),
+    ("Change from baseline in eGFR", "egfr"),
+    # PD-L1 "TC" (tumour cells) is not total cholesterol.
+    ("Overall Survival (OS) in PD-L1-TC >=1% patients", "vital_status"),
+    ("Change from baseline in total cholesterol (TC)", "total_cholesterol"),
+    # "Programmed death ligand" and "progression or death" are not vital status.
+    ("DFS in Programmed Death Ligand-1 (PD-L1) Strong Positive Participants", "disease_recurrence"),
+    ("Time From Randomization to Second Progression or Death (PFS2)", "disease_progression_event"),
+    ("Landmark Overall Survival (LOS) at 1, 2, and 3 Years", "vital_status"),
+])
+def test_oncology_text_does_not_misfire_other_measurements(rules, text, measurement):
+    assert _conform(rules, text).measurement_id == measurement
