@@ -19,6 +19,10 @@ import yaml
 
 from clinical_endpoints.vocab.schema import (
     DIMENSIONS,
+    ASSESSOR_KINDS,
+    BIOMARKER_KINDS,
+    RESPONSE_CRITERIA_KINDS,
+    TREATMENT_SETTING_KINDS,
     DIRECTION_RULES,
     DRUG_CLASS_KINDS,
     DRUG_CLASS_MAPPING_FILENAME,
@@ -137,6 +141,14 @@ def validate_vocab(docs: dict[str, Any]) -> ValidationResult:
     _validate_drug_class_mapping(docs["drug_class_mesh_mapping"], docs["drug_class"], ids, result)
     _validate_matching(docs["matching"], ids, result)
     _validate_events(docs["event"], result)
+    for dimension, filename, kinds in (
+        ("response_criteria", "response_criteria.yaml", RESPONSE_CRITERIA_KINDS),
+        ("assessor", "assessors.yaml", ASSESSOR_KINDS),
+        ("biomarker", "biomarkers.yaml", BIOMARKER_KINDS),
+        ("treatment_setting", "treatment_settings.yaml", TREATMENT_SETTING_KINDS),
+    ):
+        _validate_kinded(filename, docs[dimension], kinds, result)
+    _validate_response_criteria(docs["response_criteria"], result)
     if docs.get("named_endpoints") is not None:
         _validate_named_endpoints(docs["named_endpoints"], ids, result)
         _validate_cross_dimension_synonyms(docs, result)
@@ -489,6 +501,22 @@ def _validate_derivations(doc: dict, result: ValidationResult) -> None:
         if span not in DERIVATION_SPANS:
             result.error(where, f"{term.get('id')}: span {span!r} not in {sorted(DERIVATION_SPANS)}")
     _validate_precedence(where, "match_precedence", doc.get("match_precedence"), term_ids, result)
+
+
+def _validate_kinded(where: str, doc: dict, kinds: frozenset, result: ValidationResult) -> None:
+    """A closed `kind` on every term and a complete match order."""
+    term_ids = {t["id"] for t in doc.get("terms") or [] if isinstance(t, dict) and "id" in t}
+    for term in doc.get("terms") or []:
+        if term.get("kind") not in kinds:
+            result.error(where, f"{term.get('id')}: kind {term.get('kind')!r} not in {sorted(kinds)}")
+    _validate_precedence(where, "match_precedence", doc.get("match_precedence"), term_ids, result)
+
+
+def _validate_response_criteria(doc: dict, result: ValidationResult) -> None:
+    """Criteria are a published rule set, so each names its publication."""
+    for term in doc.get("terms") or []:
+        if not (term.get("citation") or "").strip():
+            result.error("response_criteria.yaml", f"{term.get('id')}: missing `citation`")
 
 
 def _validate_references_file(doc: dict, result: ValidationResult) -> None:

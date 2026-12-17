@@ -8,19 +8,23 @@ the judgment calls, and the things a reviewer should push back on.
 
 ```
 forms.yaml               18 terms   what kind of number the endpoint is
-measurements.yaml       242 terms   what quantity or event it is about
+measurements.yaml       243 terms   what quantity or event it is about
 derivations.yaml         14 terms   how the reported value is derived from the observations (trough, peak, slope...)
 references.yaml          17 terms   what it is measured against
 directions.yaml           7 terms   which way is better (derived, not matched)
-events.yaml              38 terms   what occurrence ends the clock, for a time-to-event endpoint
+events.yaml              40 terms   what occurrence ends the clock, for a time-to-event endpoint
 scales.yaml              67 terms   the unit
 therapeutic_areas.yaml   24 terms   the TA, derived from MeSH
-drug_classes.yaml       116 terms   what the study was TESTING, derived from its interventions
+drug_classes.yaml       120 terms   what the study was TESTING, derived from its interventions
 timepoint_patterns.yaml  11 terms   time_frame categories + extraction regexes
 ta_mesh_mapping.yaml                MeSH condition/intervention -> TA
 drug_class_mesh_mapping.yaml        registered intervention -> drug class
 matching.yaml                       HOW all of the above are matched
-named_endpoints.yaml     12 defs    what a literature endpoint NAME (PFS, OS, MACE...) means
+named_endpoints.yaml     15 defs    what a literature endpoint NAME (PFS, OS, MACE...) means
+response_criteria.yaml   15 terms   the criteria an oncology endpoint is judged by (RECIST 1.1, iRECIST, RANO...)
+assessors.yaml            2 terms   who judged it (BICR, investigator)
+biomarkers.yaml          18 terms   molecular selection of a population (not read by conform)
+treatment_settings.yaml   8 terms   adjuvant, first line... (not read by conform)
 ```
 
 `matching.yaml` is not a term list. It is the contract the conforming pipeline

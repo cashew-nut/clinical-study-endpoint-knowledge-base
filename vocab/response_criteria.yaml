@@ -1,0 +1,205 @@
+# RESPONSE CRITERIA: the published rule set an oncology or haematology
+# endpoint is assessed by (RECIST 1.1, iRECIST, RANO, Lugano, IMWG...).
+#
+# A qualifier, not part of the measurement: PFS per RECIST 1.1 and PFS per
+# iRECIST share `tumour_burden_recist` and the `pfs` named endpoint, and differ
+# only here. NULL when the text names no criteria, which is most rows; the
+# criteria are never inferred from the measurement or the disease.
+#
+# Every term carries the citation of the criteria's defining publication.
+# Versioned terms come before the unversioned `recist`, so "RECIST 1.1" is
+# recist_1_1 and a bare "RECIST" is recist (version not stated).
+
+version: 1
+dimension: response_criteria
+terms:
+
+  - id: recist_1_1
+    label: "RECIST 1.1"
+    inline_label: "RECIST 1.1"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      Response Evaluation Criteria in Solid Tumours, version 1.1: up to five
+      target lesions (two per organ), sum of diameters, partial response a
+      30% decrease, progression a 20% and 5 mm increase from the nadir.
+    citation: "Eisenhauer EA et al., Eur J Cancer 2009;45(2):228-247"
+    synonyms: ["RECIST 1.1", "RECIST v1.1", "RECIST version 1.1", "RECISTv1.1", "RECIST1.1",
+               "Response Evaluation Criteria in Solid Tumors version 1.1",
+               "Response Evaluation Criteria in Solid Tumours version 1.1",
+               "Response Evaluation Criteria in Solid Tumors v1.1",
+               "Response Evaluation Criteria in Solid Tumors (RECIST) version 1.1",
+               "Response Evaluation Criteria in Solid Tumors (RECIST) v1.1"]
+    patterns:
+      - '\bRECIST\s*(\(|,)?\s*(v|ver\.?|version)?\s*1\.1\b'
+      - 'response evaluation criteria in solid tumou?rs\s*(\(RECIST\))?\s*,?\s*(v|ver\.?|version)?\s*1\.1\b'
+
+  - id: recist_1_0
+    label: "RECIST 1.0"
+    inline_label: "RECIST 1.0"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      The original RECIST: up to ten target lesions (five per organ), sum of
+      longest diameters.
+    citation: "Therasse P et al., J Natl Cancer Inst 2000;92(3):205-216"
+    synonyms: ["RECIST 1.0", "RECIST v1.0", "RECIST version 1.0"]
+    patterns:
+      - '\bRECIST\s*(\(|,)?\s*(v|ver\.?|version)?\s*1\.0\b'
+
+  - id: irecist
+    label: "iRECIST"
+    inline_label: "iRECIST"
+    kind: immune_adapted
+    typical_ta: [oncology]
+    definition: >-
+      RECIST 1.1 adapted for immunotherapy: a first progression is
+      unconfirmed (iUPD) until a later scan confirms it (iCPD).
+    citation: "Seymour L et al., Lancet Oncol 2017;18(3):e143-e152"
+    synonyms: ["iRECIST", "immune RECIST", "immune-modified RECIST"]
+
+  - id: mrecist
+    label: "mRECIST"
+    inline_label: "mRECIST"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      Modified RECIST for hepatocellular carcinoma: viable (arterially
+      enhancing) tumour measured instead of the whole lesion.
+    citation: "Lencioni R, Llovet JM, Semin Liver Dis 2010;30(1):52-60"
+    synonyms: ["mRECIST", "modified RECIST"]
+
+  - id: recist
+    label: "RECIST (version not stated)"
+    inline_label: "RECIST"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      RECIST named without a version: 1.0 and 1.1 count lesions differently,
+      so the version is left unstated rather than assumed.
+    citation: "Eisenhauer EA et al., Eur J Cancer 2009;45(2):228-247"
+    synonyms: ["RECIST", "Response Evaluation Criteria in Solid Tumors",
+               "Response Evaluation Criteria in Solid Tumours"]
+
+  - id: rano
+    label: "RANO"
+    inline_label: "RANO"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      Response Assessment in Neuro-Oncology criteria for high-grade glioma:
+      bidimensional enhancing disease, non-enhancing (T2/FLAIR) disease,
+      corticosteroid dose and clinical status.
+    citation: "Wen PY et al., J Clin Oncol 2010;28(11):1963-1972"
+    synonyms: ["RANO", "Response Assessment in Neuro-Oncology", "RANO 2.0"]
+
+  - id: rano_bm
+    label: "RANO-BM"
+    inline_label: "RANO-BM"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: >-
+      RANO criteria for brain metastases: unidimensional, target lesions of
+      at least 10 mm, used for intracranial response.
+    citation: "Lin NU et al., Lancet Oncol 2015;16(6):e270-e278"
+    synonyms: ["RANO-BM", "RANO BM", "RANO for brain metastases"]
+
+  - id: lugano_2014
+    label: "Lugano classification"
+    inline_label: "the Lugano classification"
+    kind: imaging_metabolic
+    typical_ta: [oncology, haematology]
+    definition: >-
+      Lymphoma staging and response: PET-CT with the five-point Deauville
+      scale for FDG-avid histologies, CT otherwise.
+    citation: "Cheson BD et al., J Clin Oncol 2014;32(27):3059-3068"
+    synonyms: ["Lugano", "Lugano 2014", "Lugano classification", "Lugano criteria", "Lugano response criteria"]
+
+  - id: iwg_2007
+    label: "IWG 2007 (revised response criteria for malignant lymphoma)"
+    inline_label: "the IWG 2007 criteria"
+    kind: imaging_metabolic
+    typical_ta: [oncology, haematology]
+    definition: >-
+      The International Working Group's revised lymphoma response criteria,
+      the first to bring in PET; replaced by Lugano.
+    citation: "Cheson BD et al., J Clin Oncol 2007;25(5):579-586"
+    synonyms: ["Cheson 2007", "IWG 2007", "revised response criteria for malignant lymphoma"]
+
+  - id: imwg
+    label: "IMWG response criteria"
+    inline_label: "the IMWG criteria"
+    kind: haematologic_lab
+    typical_ta: [oncology, haematology]
+    definition: >-
+      International Myeloma Working Group criteria: M-protein, free light
+      chains, marrow plasma cells, imaging and minimal residual disease.
+    citation: "Kumar S et al., Lancet Oncol 2016;17(8):e328-e346"
+    synonyms: ["IMWG", "International Myeloma Working Group", "IMWG criteria", "IMWG response criteria"]
+
+  - id: iwcll_2018
+    label: "iwCLL 2018"
+    inline_label: "the iwCLL 2018 criteria"
+    kind: haematologic_lab
+    typical_ta: [oncology, haematology]
+    definition: >-
+      International Workshop on CLL guidelines: blood counts, marrow,
+      lymph nodes, liver and spleen.
+    citation: "Hallek M et al., Blood 2018;131(25):2745-2760"
+    synonyms: ["iwCLL", "iwCLL 2018", "IWCLL", "International Workshop on Chronic Lymphocytic Leukemia"]
+
+  - id: pcwg3
+    label: "PCWG3"
+    inline_label: "PCWG3"
+    kind: clinical_composite
+    typical_ta: [oncology]
+    definition: >-
+      Prostate Cancer Clinical Trials Working Group 3: radiographic
+      progression on bone scan (2+2 rule) and RECIST for soft tissue; PSA
+      changes alone do not define progression.
+    citation: "Scher HI et al., J Clin Oncol 2016;34(12):1402-1418"
+    synonyms: ["PCWG3", "PCWG-3", "Prostate Cancer Working Group 3", "Prostate Cancer Clinical Trials Working Group 3"]
+
+  - id: percist
+    label: "PERCIST"
+    inline_label: "PERCIST"
+    kind: imaging_metabolic
+    typical_ta: [oncology]
+    definition: "PET Response Criteria in Solid Tumors: change in peak lean-body-mass-corrected SUV."
+    citation: "Wahl RL et al., J Nucl Med 2009;50 Suppl 1:122S-150S"
+    synonyms: ["PERCIST", "PET Response Criteria in Solid Tumors"]
+
+  - id: gcig_ca125
+    label: "GCIG CA-125 criteria"
+    inline_label: "the GCIG CA-125 criteria"
+    kind: tumour_marker
+    typical_ta: [oncology]
+    definition: "Gynecologic Cancer InterGroup response and progression by CA-125 in ovarian cancer."
+    citation: "Rustin GJ et al., Int J Gynecol Cancer 2011;21(2):419-423"
+    synonyms: ["GCIG", "Gynecologic Cancer InterGroup", "GCIG CA-125"]
+
+  - id: who_1981
+    label: "WHO criteria"
+    inline_label: "the WHO criteria"
+    kind: imaging_anatomic
+    typical_ta: [oncology]
+    definition: "The WHO bidimensional criteria (product of perpendicular diameters) that RECIST replaced."
+    citation: "Miller AB et al., Cancer 1981;47(1):207-214"
+    synonyms: ["WHO criteria", "WHO response criteria"]
+
+match_precedence:
+  - recist_1_1
+  - recist_1_0
+  - irecist
+  - mrecist
+  - rano_bm
+  - rano
+  - lugano_2014
+  - iwg_2007
+  - imwg
+  - iwcll_2018
+  - pcwg3
+  - percist
+  - gcig_ca125
+  - who_1981
+  - recist

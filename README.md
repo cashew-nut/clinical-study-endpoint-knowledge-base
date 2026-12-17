@@ -37,16 +37,20 @@ assembled from:
 | file | terms | what it names |
 |---|---|---|
 | `forms.yaml` | 18 | what kind of number the endpoint is (a change from baseline, a responder proportion, a time to event) |
-| `measurements.yaml` | 242 | what quantity or event it is about (FEV1, PASI, vital status) |
+| `measurements.yaml` | 243 | what quantity or event it is about (FEV1, PASI, vital status) |
 | `derivations.yaml` | 14 | how the reported value was derived from the observations: replicate or across-visit mean, trough, peak, AUC, slope, confirmation... |
 | `references.yaml` | 17 | what it is measured against (own baseline, randomisation, comparator arm) |
-| `events.yaml` | 38 | what occurrence stops the clock on a time-to-event endpoint |
-| `named_endpoints.yaml` | 12 | what a literature name means (PFS, OS, MACE) |
+| `events.yaml` | 40 | what occurrence stops the clock on a time-to-event endpoint |
+| `named_endpoints.yaml` | 15 | what a literature name means (PFS, OS, MACE) |
+| `response_criteria.yaml` | 15 | the published criteria an oncology endpoint's events are judged by (RECIST 1.1, iRECIST, RANO, Lugano, IMWG), each with its citation |
+| `assessors.yaml` | 2 | who judged them: blinded independent central review or the investigator |
 | `directions.yaml` | 7 | which way is better, derived from form plus measurement and never matched |
 | `scales.yaml` | 67 | the unit |
 | `timepoint_patterns.yaml` | 11 | `time_frame` categories, and the regexes that extract values from them |
 | `therapeutic_areas.yaml` | 24 | therapeutic area, resolved from MeSH |
-| `drug_classes.yaml` | 116 | what the study was testing: mechanism, pharmacologic class, modality, or control |
+| `drug_classes.yaml` | 120 | what the study was testing: mechanism, pharmacologic class, modality, or control |
+| `biomarkers.yaml` | 18 | the molecular selection an oncology population is narrowed by (EGFR exon 19 deletion, KRAS G12C, PD-L1 TPS); not read by conform |
+| `treatment_settings.yaml` | 8 | where in the course of a cancer a treatment is given (adjuvant, first line...); not read by conform |
 | `usdm_templates.yaml` | 18 | one USDM syntax template per form |
 
 Three files are not term lists. `matching.yaml` states how a synonym is

@@ -1,0 +1,189 @@
+# BIOMARKERS: the molecular selection an oncology indication or trial
+# population is narrowed by (EGFR exon 19 deletion, KRAS G12C, PD-L1 TPS).
+#
+# Not an endpoint dimension: conform_row does not read it. It is the shared
+# vocabulary for populations and indications ("KRAS G12C-mutated NSCLC",
+# "PD-L1 TPS >=50%"), so a label's biomarker, a registry eligibility criterion
+# and a precedent query name the same id. A cut-point is not part of the term:
+# "PD-L1 TPS >=50%" is pd_l1_tps with a threshold, as a threshold on a
+# measurement is not part of the measurement.
+#
+#   kind: gene_alteration (a variant or fusion in one gene), protein_expression
+#         (an immunohistochemistry score), genomic_signature (MSI, TMB).
+#   gene: the HGNC symbol, where the biomarker is one gene's.
+#   parent: one level of rollup (egfr_exon19_deletion -> egfr_mutation).
+
+version: 1
+dimension: biomarker
+terms:
+
+  - id: egfr_mutation
+    label: "EGFR mutation"
+    inline_label: "EGFR-mutated"
+    kind: gene_alteration
+    gene: EGFR
+    definition: "An activating EGFR mutation, of any kind the text does not narrow."
+    synonyms: ["EGFR mutation", "EGFR mutations", "EGFR-mutated", "EGFR mutated", "EGFR mutation-positive",
+               "EGFR mutation positive", "EGFRm", "EGFR-mutant", "EGFR sensitising mutation",
+               "EGFR sensitizing mutation"]
+
+  - id: egfr_exon19_deletion
+    label: "EGFR exon 19 deletion"
+    inline_label: "EGFR exon 19 deletion"
+    kind: gene_alteration
+    gene: EGFR
+    parent: egfr_mutation
+    definition: "An in-frame deletion in EGFR exon 19 (the commonest sensitising mutation)."
+    synonyms: ["exon 19 deletion", "exon 19 deletions", "Ex19del", "exon19del", "del19"]
+    patterns:
+      - '\bexon\s*19\s*(deletion|del)s?\b'
+
+  - id: egfr_l858r
+    label: "EGFR L858R"
+    inline_label: "EGFR L858R"
+    kind: gene_alteration
+    gene: EGFR
+    parent: egfr_mutation
+    definition: "The exon 21 L858R substitution."
+    synonyms: ["L858R", "exon 21 L858R", "exon 21 L858R substitution"]
+
+  - id: egfr_exon20_insertion
+    label: "EGFR exon 20 insertion"
+    inline_label: "EGFR exon 20 insertion"
+    kind: gene_alteration
+    gene: EGFR
+    parent: egfr_mutation
+    definition: "An in-frame insertion in EGFR exon 20, largely insensitive to first- to third-generation EGFR TKIs."
+    synonyms: ["exon 20 insertion", "exon 20 insertions", "ex20ins", "exon20ins", "EGFR exon 20 insertion"]
+    patterns:
+      - '\bexon\s*20\s*insertion(s| mutations?)?\b'
+
+  - id: egfr_t790m
+    label: "EGFR T790M"
+    inline_label: "EGFR T790M"
+    kind: gene_alteration
+    gene: EGFR
+    parent: egfr_mutation
+    definition: "The exon 20 T790M resistance mutation."
+    synonyms: ["T790M", "EGFR T790M"]
+
+  - id: alk_rearrangement
+    label: "ALK rearrangement"
+    inline_label: "ALK-positive"
+    kind: gene_alteration
+    gene: ALK
+    definition: "An ALK fusion (most often EML4-ALK)."
+    synonyms: ["ALK-positive", "ALK positive", "ALK rearrangement", "ALK fusion", "ALK+", "EML4-ALK"]
+
+  - id: ros1_rearrangement
+    label: "ROS1 rearrangement"
+    inline_label: "ROS1-positive"
+    kind: gene_alteration
+    gene: ROS1
+    definition: "A ROS1 fusion."
+    synonyms: ["ROS1-positive", "ROS1 positive", "ROS1 rearrangement", "ROS1 fusion"]
+
+  - id: kras_g12c
+    label: "KRAS G12C"
+    inline_label: "KRAS G12C-mutated"
+    kind: gene_alteration
+    gene: KRAS
+    definition: "The KRAS codon 12 glycine-to-cysteine substitution that covalent G12C inhibitors bind."
+    synonyms: ["KRAS G12C", "KRAS G12C-mutated", "KRAS G12C mutation", "KRASG12C", "G12C"]
+
+  - id: braf_v600e
+    label: "BRAF V600E"
+    inline_label: "BRAF V600E-mutated"
+    kind: gene_alteration
+    gene: BRAF
+    definition: "The BRAF V600E substitution."
+    synonyms: ["BRAF V600E", "V600E", "BRAF V600E mutation"]
+
+  - id: met_exon14_skipping
+    label: "MET exon 14 skipping"
+    inline_label: "MET exon 14 skipping"
+    kind: gene_alteration
+    gene: MET
+    definition: "An alteration that causes MET exon 14 to be skipped in the transcript."
+    synonyms: ["MET exon 14 skipping", "METex14", "MET ex14", "exon 14 skipping"]
+
+  - id: ret_fusion
+    label: "RET fusion"
+    inline_label: "RET fusion-positive"
+    kind: gene_alteration
+    gene: RET
+    definition: "A RET gene fusion."
+    synonyms: ["RET fusion", "RET fusion-positive", "RET rearrangement", "RET-positive"]
+
+  - id: ntrk_fusion
+    label: "NTRK gene fusion"
+    inline_label: "NTRK fusion-positive"
+    kind: gene_alteration
+    definition: "A fusion of NTRK1, NTRK2 or NTRK3."
+    synonyms: ["NTRK fusion", "NTRK gene fusion", "NTRK fusion-positive"]
+
+  - id: erbb2_mutation
+    label: "HER2 (ERBB2) mutation"
+    inline_label: "HER2-mutant"
+    kind: gene_alteration
+    gene: ERBB2
+    definition: "An activating ERBB2 mutation, distinct from HER2 overexpression or amplification."
+    synonyms: ["HER2 mutation", "HER2-mutant", "HER2 mutant", "ERBB2 mutation", "HER2 exon 20 insertion"]
+
+  - id: pd_l1_tps
+    label: "PD-L1 tumour proportion score"
+    inline_label: "PD-L1 TPS"
+    kind: protein_expression
+    gene: CD274
+    definition: "Percentage of viable tumour cells with membrane PD-L1 staining (22C3 assay in NSCLC)."
+    synonyms: ["TPS", "PD-L1 TPS", "tumor proportion score", "tumour proportion score"]
+
+  - id: pd_l1_cps
+    label: "PD-L1 combined positive score"
+    inline_label: "PD-L1 CPS"
+    kind: protein_expression
+    gene: CD274
+    definition: "PD-L1-staining tumour cells, lymphocytes and macrophages per 100 viable tumour cells."
+    synonyms: ["CPS", "PD-L1 CPS", "combined positive score"]
+
+  - id: pd_l1_tc
+    label: "PD-L1 tumour cell expression"
+    inline_label: "PD-L1 TC"
+    kind: protein_expression
+    gene: CD274
+    definition: "Percentage of tumour cells with PD-L1 staining by SP263 or SP142 (as in PACIFIC and IMpower trials)."
+    synonyms: ["PD-L1 TC", "PD-L1 expression on tumor cells", "PD-L1 expression on tumour cells", "TC>=1%"]
+
+  - id: msi_high
+    label: "MSI-high / dMMR"
+    inline_label: "MSI-H/dMMR"
+    kind: genomic_signature
+    definition: "High microsatellite instability or deficient mismatch repair."
+    synonyms: ["MSI-H", "MSI-high", "dMMR", "mismatch repair deficient", "microsatellite instability-high"]
+
+  - id: tmb_high
+    label: "Tumour mutational burden high"
+    inline_label: "TMB-high"
+    kind: genomic_signature
+    definition: "Tumour mutational burden at or above the cut-point the trial or label states."
+    synonyms: ["TMB-H", "TMB-high", "high tumor mutational burden", "high tumour mutational burden"]
+
+match_precedence:
+  - egfr_exon19_deletion
+  - egfr_l858r
+  - egfr_exon20_insertion
+  - egfr_t790m
+  - erbb2_mutation
+  - egfr_mutation
+  - alk_rearrangement
+  - ros1_rearrangement
+  - kras_g12c
+  - braf_v600e
+  - met_exon14_skipping
+  - ret_fusion
+  - ntrk_fusion
+  - pd_l1_tps
+  - pd_l1_cps
+  - pd_l1_tc
+  - msi_high
+  - tmb_high
