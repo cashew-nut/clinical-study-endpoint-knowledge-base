@@ -57,6 +57,35 @@ version: 1
 kind: named_endpoints
 definitions:
 
+  # Before `pfs`, which is matched in file order: "progression-free survival
+  # 2" would otherwise stop at its first three words.
+  - id: pfs2
+    label: "Progression-free survival 2"
+    synonyms: ["progression-free survival 2", "progression free survival 2", "PFS2", "PFS-2",
+               "second progression-free survival", "progression-free survival on next-line therapy",
+               "progression-free survival after next-line treatment", "time to second progression",
+               "time to second objective disease progression"]
+    form: time_to_event
+    event: disease_progression_or_death
+    reference: randomisation
+    default_measurement: disease_progression_event
+    citation: >-
+      EMA, Appendix 1 to the guideline on the evaluation of anticancer
+      medicinal products in man: methodological consideration for using
+      progression-free survival (PFS) or disease-free survival (DFS) in
+      confirmatory trials (EMA/CHMP/27994/2008/Rev.1): PFS2, the time from
+      randomisation to second objective disease progression or death from
+      any cause
+    notes: >-
+      The definition wording is as a secondary source quotes the EMA
+      appendix; it has not been checked against the appendix text itself.
+      The progression is the second one, on the treatment after the study
+      treatment; the event id is the PFS event union because the union's
+      components are the same kinds of event. `default_measurement` is the
+      disease-agnostic progression event, not tumour_burden_recist:
+      progression on next-line therapy is often judged by local practice
+      rather than RECIST.
+
   - id: pfs
     label: "Progression-free survival"
     synonyms: ["progression-free survival", "progression free survival", "PFS"]
@@ -143,6 +172,10 @@ definitions:
       - "iBCFS"
       - "graft-versus-host disease-free/failure-free survival"
       - "GFFS"
+      - "invasive disease-free survival"
+      - "invasive disease free survival"
+      - "iDFS"
+      - "IDFS"
     form: time_to_event
     event: disease_recurrence_or_death
     reference: randomisation
@@ -154,6 +187,26 @@ definitions:
       measurement id covering "disease recurrence or relapse", so they were
       synonyms of that single id before this spec and stay synonyms of one
       named endpoint now, for the same reason.
+
+  - id: mfs
+    label: "Metastasis-free survival"
+    synonyms: ["metastasis-free survival", "metastasis free survival", "MFS", "distant metastasis-free survival",
+               "distant metastasis free survival", "DMFS"]
+    form: time_to_event
+    event: distant_metastasis_or_death
+    reference: randomisation
+    default_measurement: disease_progression_event
+    citation: >-
+      Xie W et al., "Metastasis-Free Survival Is a Strong Surrogate of
+      Overall Survival in Localized Prostate Cancer", J Clin Oncol
+      2017;35(27):3097-3104: time from randomisation to distant metastasis or
+      death from any cause
+    notes: >-
+      The nmCRPC and localised prostate cancer endpoint, also used for
+      adjuvant trials in other tumours (DMFS). `default_measurement` is the
+      disease-agnostic progression event: what detects metastasis varies
+      (conventional imaging, PSMA-PET), and the row's own wording wins when it
+      names one.
 
   - id: efs
     label: "Event-free survival"

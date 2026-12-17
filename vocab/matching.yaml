@@ -144,6 +144,19 @@ cascade:
     - field: description
       match_method: syntactic_rule
     - fallback: none
+  # Oncology qualifiers: NULL when the text names none, like derivation.
+  response_criteria:
+    - field: measure
+      match_method: exact
+    - field: description
+      match_method: syntactic_rule
+    - fallback: none
+  assessor:
+    - field: measure
+      match_method: exact
+    - field: description
+      match_method: syntactic_rule
+    - fallback: none
   timepoint:
     - field: time_frame
       match_method: exact

@@ -58,7 +58,8 @@ terms:
     typical_ta: [oncology]
     synonyms: ["RECIST", "objective response", "objective response rate", "ORR", "overall response rate",
                "tumour response", "tumor response", "disease control rate", "DCR", "target lesion",
-               "sum of diameters", "complete response", "partial response", "best overall response"]
+               "sum of diameters", "complete response", "partial response", "best overall response",
+               "Response Evaluation Criteria in Solid Tumors", "Response Evaluation Criteria in Solid Tumours"]
     patterns:
       - '\b(objective|overall|complete|partial|best overall) response\b'
       - '\bdisease control (rate)?\b'
@@ -73,6 +74,11 @@ terms:
       named_endpoints.yaml with docs/EVENT_SEMANTICS_SPEC.md; this measurement
       id is unaffected (still the PFS<->ORR join key); only the synonyms that
       named the endpoint, rather than the assessment, moved with them.
+      The spelled-out criteria name is a synonym so that a PFS description
+      ("documented disease progression per Response Evaluation Criteria in
+      Solid Tumors version 1.1") resolves here on longest match rather than
+      to the disease-agnostic `disease_progression_event`, as the bare
+      "RECIST" alone was too short to do.
 
   - id: vital_status
     label: "Vital status (death from any cause)"

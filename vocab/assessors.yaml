@@ -1,0 +1,49 @@
+# ASSESSORS: who judged an endpoint's events (progression, response).
+#
+# A qualifier, like response_criteria: PFS per BICR and PFS per investigator
+# are the same endpoint read by different people, and regulators weigh them
+# differently (FDA asks for BICR when the investigator is unblinded). NULL
+# when the text names no assessor.
+#
+# The word "investigator" alone is not matched: "investigator's choice of
+# chemotherapy" names a comparator, not an assessor.
+
+version: 1
+dimension: assessor
+terms:
+
+  - id: bicr
+    label: "Blinded independent central review"
+    inline_label: "blinded independent central review"
+    kind: independent_central
+    definition: >-
+      Reviewers outside the trial sites, blinded to treatment, read every
+      participant's scans (or pathology) against the protocol's criteria.
+    synonyms: ["BICR", "BIRC", "IRC", "IRF", "BIPR",
+               "blinded independent central review", "blinded independent central radiology review",
+               "blinded independent central radiologists", "blinded independent review committee",
+               "independent review committee", "independent central review", "independent radiology review",
+               "independent review facility", "blinded independent pathology review",
+               "blinded independent pathological review", "independent central radiology review",
+               "central independent review", "independent central imaging review"]
+    patterns:
+      - '\b(blinded )?independent (central |radiolog\w* |imaging )*(review|assessment|committee)\b'
+      - '\bby (an )?independent (central )?(radiolog\w*|reviewers?)\b'
+
+  - id: investigator
+    label: "Investigator"
+    inline_label: "the investigator"
+    kind: site_investigator
+    definition: "The trial site's investigator (or local radiologist) judged the events."
+    synonyms: ["investigator-assessed", "investigator assessed", "investigator assessment",
+               "investigator-assessment", "investigator review", "investigator-determined",
+               "INV-assessed", "local investigator assessment", "local review",
+               "local radiology review", "local radiologist"]
+    patterns:
+      - '\binvestigators?[- ](assessed|assessment|determined|evaluated|evaluation|reviewed|review)\b'
+      - '\b(assessed|determined|evaluated|judged|reviewed) by (the |local |site )?investigators?\b'
+      - "\\bper (the )?investigators?\\b(?!['’]s choice)"
+
+match_precedence:
+  - bicr
+  - investigator
