@@ -72,6 +72,20 @@ Month 6", with the description above) now conforms to:
 - response criteria `recist_1_1`
 - assessor `bicr`
 
+## Oncology words that matched other measurements
+
+NSCLC registry titles misfired on four measurements. Each now has a
+`not_if_matches` veto:
+
+- **`egfr` (kidney eGFR):** "eGFR" is not all caps, so it matched case-blind.
+  It no longer matches "EGFR-mutated", "EGFR TKI" or "exon 19 ... EGFR".
+- **`total_cholesterol` ("TC"):** no longer matches "PD-L1-TC ≥1%".
+- **`vital_status` ("death"):** no longer matches "Programmed Death
+  Ligand-1" or "progression/recurrence/therapy or death". The death there is
+  a component of the named endpoint's event union, not the measurement.
+- **`length_of_stay` ("LOS"):** no longer matches "Landmark Overall Survival
+  (LOS)".
+
 ## Population vocabularies (not read by `conform_row`)
 
 | file | what | notes |
