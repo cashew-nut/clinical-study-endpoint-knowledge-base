@@ -1045,8 +1045,9 @@ def _scalar(value: Any) -> Any:
 def _insert(con: duckdb.DuckDBPyConnection, table: str, n_cols: int, rows: list[tuple]) -> None:
     if not rows:
         return
-    placeholders = ", ".join(["?"] * n_cols)
-    con.executemany(f"INSERT INTO {table} VALUES ({placeholders})", rows)
+    # One statement, a list per column: executemany binds every row on its own.
+    con.execute(f"INSERT INTO {table} SELECT {', '.join(['unnest(?)'] * n_cols)}",
+                [list(col) for col in zip(*rows)])
 
 
 def normalise(text: str) -> str:
