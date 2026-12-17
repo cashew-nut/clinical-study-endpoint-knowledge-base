@@ -56,6 +56,8 @@ class TermMatcher:
         self._settings = settings
         # Longest-match ties break on file order; terms with no order sort last.
         self._file_order = file_order or {}
+        self._longest_order = [self._by_id[tid] for tid in sorted(
+            self._by_id, key=lambda tid: (self._file_order.get(tid, 10**9), tid))]
 
     @property
     def term_ids(self) -> list[str]:
@@ -101,8 +103,8 @@ class TermMatcher:
 
     def _match_longest(self, text: str) -> Optional[MatchResult]:
         best: Optional[MatchResult] = None
-        for term_id in sorted(self._by_id, key=lambda tid: (self._file_order.get(tid, 10**9), tid)):
-            term = self._by_id[term_id]
+        for term in self._longest_order:
+            term_id = term.term_id
             if self._vetoed(term, text):
                 continue
             for via, regexes in (("synonym", term.synonym_res), ("pattern", term.pattern_res)):
