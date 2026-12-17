@@ -98,6 +98,15 @@ def test_immunology_rows_carry_no_qualifiers(rules):
     assert (r.response_criteria_id, r.assessor_id) == (None, None)
 
 
+def test_safety_rows_carry_no_assessor(rules):
+    # Causality judged by the investigator is not how an endpoint's events were judged.
+    r = conform_row(rules, dict(nct_id="NCT00000000", outcome_type="SECONDARY",
+                                measure="Number of Participants With Treatment Emergent Adverse Events (TEAEs)",
+                                description="Treatment-related TEAEs were determined by the investigator.",
+                                time_frame=None, population=None), ta_id="oncology")
+    assert r.assessor_id is None
+
+
 def test_population_vocabularies_load(vocab_con):
     biomarkers = dict(vocab_con.execute("SELECT id, parent FROM vocab.biomarkers").fetchall())
     assert biomarkers["egfr_exon19_deletion"] == "egfr_mutation" and "kras_g12c" in biomarkers

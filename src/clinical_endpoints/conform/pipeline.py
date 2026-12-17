@@ -212,8 +212,13 @@ def conform_row(
         event_id=event_result.term_id if event_result else None,
     )
 
-    criteria = resolve.resolve_response_criteria(rules, fields)
-    assessor = resolve.resolve_assessor(rules, fields)
+    # The qualifiers say how efficacy events were judged. A safety row's
+    # "relatedness was determined by the investigator" is about causality,
+    # not about the endpoint, so safety measurements carry neither.
+    criteria = assessor = None
+    if rules.measurement_domain.get(measurement.term_id) != "safety":
+        criteria = resolve.resolve_response_criteria(rules, fields)
+        assessor = resolve.resolve_assessor(rules, fields)
 
     threshold_result = threshold.ThresholdResult(None, None, None)
     threshold_components: list[threshold.ThresholdComponent] = []

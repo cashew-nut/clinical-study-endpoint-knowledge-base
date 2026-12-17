@@ -38,6 +38,11 @@ Matching decisions:
   chemotherapy" names a comparator. The investigator term matches
   "investigator-assessed", "assessed by the investigator" and "per
   investigator" (not followed by "'s choice"), never the bare word.
+- **Efficacy only.** A row whose measurement is in the safety domain carries
+  neither qualifier: "treatment-related TEAEs were determined by the
+  investigator" judges causality, not the endpoint's events. Without this
+  rule, 19 atopic dermatitis and COPD adverse-event rows would have gained
+  an assessor.
 - **Every criteria term carries `citation`**: the publication that defines
   the rule set. The validator enforces this.
 
