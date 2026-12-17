@@ -58,7 +58,8 @@ terms:
     typical_ta: [oncology]
     synonyms: ["RECIST", "objective response", "objective response rate", "ORR", "overall response rate",
                "tumour response", "tumor response", "disease control rate", "DCR", "target lesion",
-               "sum of diameters", "complete response", "partial response", "best overall response"]
+               "sum of diameters", "complete response", "partial response", "best overall response",
+               "Response Evaluation Criteria in Solid Tumors", "Response Evaluation Criteria in Solid Tumours"]
     patterns:
       - '\b(objective|overall|complete|partial|best overall) response\b'
       - '\bdisease control (rate)?\b'
@@ -73,6 +74,11 @@ terms:
       named_endpoints.yaml with docs/EVENT_SEMANTICS_SPEC.md; this measurement
       id is unaffected (still the PFS<->ORR join key); only the synonyms that
       named the endpoint, rather than the assessment, moved with them.
+      The spelled-out criteria name is a synonym so that a PFS description
+      ("documented disease progression per Response Evaluation Criteria in
+      Solid Tumors version 1.1") resolves here on longest match rather than
+      to the disease-agnostic `disease_progression_event`, as the bare
+      "RECIST" alone was too short to do.
 
   - id: vital_status
     label: "Vital status (death from any cause)"
@@ -86,6 +92,9 @@ terms:
                "in-hospital mortality", "28-day mortality", "transplant-related mortality"]
     patterns:
       - '\b(all[- ]cause |in[- ]hospital )?mortality\b'
+    not_if_matches:
+      - '\bprogrammed (cell )?death\b'
+      - '\b(progression|recurrence|relapse|metasta\w*|therapy|treatment)\s+or\s+death\b'
     notes: >-
       Under time_to_event this yields longer_is_better (OS); under
       incidence_proportion, decrease_is_better (30-day mortality); under
@@ -1503,6 +1512,8 @@ terms:
     default_scale: mmol_per_l
     typical_ta: [metabolic_endocrine, cardiovascular]
     synonyms: ["total cholesterol", "TC", "serum cholesterol"]
+    not_if_matches:
+      - '\bPD-?L1[\s-]*TC\b'
 
   - id: hdl_cholesterol
     label: "HDL cholesterol"
@@ -2713,6 +2724,9 @@ terms:
     typical_ta: [nephrology_urology]
     synonyms: ["eGFR", "estimated glomerular filtration rate", "GFR", "eGFR slope",
                "creatinine clearance", "CrCl", "measured GFR"]
+    not_if_matches:
+      - '(?-i:\bEGFR\b)[\s-]*(mutat\w*|mutant|exon|TKI|tyrosine kinase|inhibitor|wild[- ]type|amplifi\w*|positive|negative|m\b|\+)'
+      - '\b(mutat\w*|exon (19|20|21)|L858R|T790M)\b.{0,40}(?-i:\bEGFR\b)'
     notes: >-
       eGFR slope is this measurement with Derivation `slope`, and a sustained
       40% or 57% decline Derivation `confirmed` (derivations.yaml).
@@ -3261,6 +3275,8 @@ terms:
     default_direction: decrease_is_better
     default_scale: days
     synonyms: ["length of stay", "LOS", "ICU length of stay", "hospital stay", "duration of hospitalization"]
+    not_if_matches:
+      - '\boverall survival\s*\(LOS\)'
 
   # =========================================================================
   # OBSTETRICS

@@ -67,6 +67,8 @@ CREATE OR REPLACE TABLE conformed.endpoint_results (
     threshold_comparator VARCHAR, threshold_value DOUBLE, threshold_unit VARCHAR,
     threshold_components JSON,
     analysable BOOLEAN,
+    response_criteria_id VARCHAR, response_criteria_match_method VARCHAR,
+    assessor_id VARCHAR, assessor_match_method VARCHAR,
     link_method VARCHAR,
     planned_endpoint_id VARCHAR,
     link_agrees_on_form BOOLEAN,

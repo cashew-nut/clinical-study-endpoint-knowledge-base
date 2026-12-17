@@ -76,6 +76,24 @@ def resolve_derivation(rules: ConformRules, fields: dict[str, str]) -> Optional[
     return None
 
 
+def resolve_response_criteria(rules: ConformRules, fields: dict[str, str]) -> Optional[FieldMatch]:
+    """The criteria the endpoint's events are judged by; None when not named."""
+    return _first_hit(rules.response_criteria_cascade, rules.response_criteria_matcher, rules, fields)
+
+
+def resolve_assessor(rules: ConformRules, fields: dict[str, str]) -> Optional[FieldMatch]:
+    """Who judged the events (BICR, investigator); None when not named."""
+    return _first_hit(rules.assessor_cascade, rules.assessor_matcher, rules, fields)
+
+
+def _first_hit(cascade, term_matcher, rules: ConformRules, fields: dict[str, str]) -> Optional[FieldMatch]:
+    for step in cascade.steps:
+        hit = term_matcher.match(_field_text(fields, step.field))
+        if hit:
+            return FieldMatch(hit.term_id, step.match_method, rules.confidence_floor[step.match_method], step.field)
+    return None
+
+
 def resolve_measurement(rules: ConformRules, fields: dict[str, str]) -> Optional[FieldMatch]:
     """None means unmatched; the caller diverts the row to the review queue."""
     for step in rules.measurement_cascade.steps:
