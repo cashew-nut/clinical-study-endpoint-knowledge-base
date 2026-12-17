@@ -18,6 +18,8 @@ _DIMENSION_TABLE = {
     "event": "events",
     "derivation": "derivations",
     "named_endpoint": "named_endpoints",
+    "response_criteria": "response_criteria",
+    "assessor": "assessors",
 }
 
 
@@ -52,6 +54,8 @@ class ConformRules:
     event_matcher: TermMatcher
     named_endpoint_matcher: TermMatcher
     derivation_matcher: TermMatcher
+    response_criteria_matcher: TermMatcher
+    assessor_matcher: TermMatcher
 
     form_cascade: Cascade
     measurement_cascade: Cascade
@@ -60,6 +64,8 @@ class ConformRules:
     event_cascade: Cascade
     named_endpoint_cascade: Cascade
     derivation_cascade: Cascade
+    response_criteria_cascade: Cascade
+    assessor_cascade: Cascade
 
     form_analysable: dict[str, bool]
     form_expects_threshold: dict[str, bool]
@@ -98,6 +104,8 @@ def load_rules(con: duckdb.DuckDBPyConnection) -> ConformRules:
     event_matcher = matcher.build_matcher(con, "event", "events", match_settings)
     named_endpoint_matcher = matcher.build_matcher(con, "named_endpoint", "named_endpoints", match_settings)
     derivation_matcher = matcher.build_matcher(con, "derivation", "derivations", match_settings)
+    response_criteria_matcher = matcher.build_matcher(con, "response_criteria", "response_criteria", match_settings)
+    assessor_matcher = matcher.build_matcher(con, "assessor", "assessors", match_settings)
 
     form_analysable = {
         row[0]: (row[1] == "true") for row in con.execute("SELECT id, analysable FROM vocab.forms").fetchall()
@@ -151,6 +159,8 @@ def load_rules(con: duckdb.DuckDBPyConnection) -> ConformRules:
         event_matcher=event_matcher,
         named_endpoint_matcher=named_endpoint_matcher,
         derivation_matcher=derivation_matcher,
+        response_criteria_matcher=response_criteria_matcher,
+        assessor_matcher=assessor_matcher,
         form_cascade=load_cascade(con, "form"),
         measurement_cascade=load_cascade(con, "measurement"),
         reference_cascade=load_cascade(con, "reference"),
@@ -158,6 +168,8 @@ def load_rules(con: duckdb.DuckDBPyConnection) -> ConformRules:
         event_cascade=load_cascade(con, "event"),
         named_endpoint_cascade=load_cascade(con, "named_endpoint"),
         derivation_cascade=load_cascade(con, "derivation"),
+        response_criteria_cascade=load_cascade(con, "response_criteria"),
+        assessor_cascade=load_cascade(con, "assessor"),
         form_analysable=form_analysable,
         form_expects_threshold=form_expects_threshold,
         form_direction_rule=form_direction_rule,

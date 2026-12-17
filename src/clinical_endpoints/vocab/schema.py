@@ -91,6 +91,35 @@ DIMENSIONS: tuple[DimensionSpec, ...] = (
         columns=("id", "label", "inline_label", "definition", "kind", "parent", "precedence", "notes"),
         references={"parent": "drug_class"},
     ),
+    # Oncology qualifiers on an endpoint: the criteria its events are judged
+    # by and who judged them. NULL when the text names neither.
+    DimensionSpec(
+        filename="response_criteria.yaml",
+        dimension="response_criteria",
+        table="response_criteria",
+        columns=("id", "label", "inline_label", "definition", "kind", "citation", "notes"),
+        list_references={"typical_ta": "therapeutic_area"},
+    ),
+    DimensionSpec(
+        filename="assessors.yaml",
+        dimension="assessor",
+        table="assessors",
+        columns=("id", "label", "inline_label", "definition", "kind", "notes"),
+    ),
+    # Population and indication facets, not read by conform_row.
+    DimensionSpec(
+        filename="biomarkers.yaml",
+        dimension="biomarker",
+        table="biomarkers",
+        columns=("id", "label", "inline_label", "definition", "kind", "gene", "parent", "notes"),
+        references={"parent": "biomarker"},
+    ),
+    DimensionSpec(
+        filename="treatment_settings.yaml",
+        dimension="treatment_setting",
+        table="treatment_settings",
+        columns=("id", "label", "inline_label", "definition", "kind", "notes"),
+    ),
     DimensionSpec(
         filename="timepoint_patterns.yaml",
         dimension="timepoint_pattern",
@@ -143,6 +172,14 @@ DERIVATION_KINDS = frozenset(
     {"position", "extreme", "aggregate", "threshold", "persistence", "dispersion", "trend"}
 )
 DERIVATION_SPANS = frozenset({"within_visit", "within_period", "across_visits", "any"})
+
+RESPONSE_CRITERIA_KINDS = frozenset(
+    {"imaging_anatomic", "imaging_metabolic", "immune_adapted", "haematologic_lab", "tumour_marker",
+     "clinical_composite"}
+)
+ASSESSOR_KINDS = frozenset({"independent_central", "site_investigator"})
+BIOMARKER_KINDS = frozenset({"gene_alteration", "protein_expression", "genomic_signature"})
+TREATMENT_SETTING_KINDS = frozenset({"curative_intent", "line_of_therapy"})
 
 TIMEPOINT_ROLES = frozenset({"assessment_time", "observation_window", "event_horizon", "unresolved"})
 

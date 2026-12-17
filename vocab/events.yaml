@@ -135,6 +135,26 @@ terms:
     components: [disease_recurrence, death_any_cause]
     notes: The DFS/RFS event. Reached via the `dfs` named-endpoint definition.
 
+  - id: distant_metastasis
+    label: "Distant metastasis"
+    inline_label: "distant metastasis"
+    concept: disease_progression
+    polarity: harm
+    ascertained_by: [disease_progression_event]
+    synonyms: ["distant metastasis", "distant metastases", "development of distant metastases",
+               "first detection of distant metastasis"]
+    notes: >-
+      Spread to distant sites, detected on imaging. A form of progression,
+      kept apart because metastasis-free survival counts only this kind.
+
+  - id: distant_metastasis_or_death
+    label: "Distant metastasis or death from any cause"
+    inline_label: "distant metastasis or death"
+    concept: disease_progression
+    polarity: harm
+    components: [distant_metastasis, death_any_cause]
+    notes: The MFS event. Reached via the `mfs` named-endpoint definition.
+
   - id: response_onset
     label: "Onset of objective response"
     inline_label: "objective response"

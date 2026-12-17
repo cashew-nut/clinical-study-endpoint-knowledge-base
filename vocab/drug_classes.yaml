@@ -146,6 +146,17 @@ terms:
     definition: "Targets anaplastic lymphoma kinase rearrangements."
     synonyms: ["alk inhibitor", "anti-alk"]
 
+  - id: kras_g12c_inhibitor
+    label: "KRAS G12C inhibitor"
+    inline_label: "a KRAS G12C inhibitor"
+    kind: mechanism
+    precedence: 31
+    definition: >-
+      Binds the cysteine of KRAS G12C covalently and locks the protein in its
+      inactive GDP-bound state. Not a kinase inhibitor: KRAS is a GTPase, so
+      there is no tyrosine_kinase_inhibitor parent.
+    synonyms: ["kras g12c inhibitor", "kras-g12c inhibitor", "g12c inhibitor"]
+
   - id: btk_inhibitor
     label: "BTK inhibitor"
     inline_label: "a BTK inhibitor"

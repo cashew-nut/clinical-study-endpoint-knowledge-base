@@ -103,6 +103,11 @@ class ConformedEndpoint:
     threshold_unit: str
     threshold_components: str | None  # JSON list: every condition of a compound criterion
     analysable: bool
+    # Oncology qualifiers (docs/ONCOLOGY_QUALIFIERS.md): NULL when not named.
+    response_criteria_id: str | None = None
+    response_criteria_match_method: str | None = None
+    assessor_id: str | None = None
+    assessor_match_method: str | None = None
 
 
 @dataclass(frozen=True)
@@ -207,6 +212,14 @@ def conform_row(
         event_id=event_result.term_id if event_result else None,
     )
 
+    # The qualifiers say how efficacy events were judged. A safety row's
+    # "relatedness was determined by the investigator" is about causality,
+    # not about the endpoint, so safety measurements carry neither.
+    criteria = assessor = None
+    if rules.measurement_domain.get(measurement.term_id) != "safety":
+        criteria = resolve.resolve_response_criteria(rules, fields)
+        assessor = resolve.resolve_assessor(rules, fields)
+
     threshold_result = threshold.ThresholdResult(None, None, None)
     threshold_components: list[threshold.ThresholdComponent] = []
     if rules.form_expects_threshold.get(form.term_id):
@@ -251,6 +264,10 @@ def conform_row(
             if threshold_components else None
         ),
         analysable=rules.form_analysable.get(form.term_id, True),
+        response_criteria_id=criteria.term_id if criteria else None,
+        response_criteria_match_method=criteria.match_method if criteria else None,
+        assessor_id=assessor.term_id if assessor else None,
+        assessor_match_method=assessor.match_method if assessor else None,
     )
 
 
@@ -274,6 +291,8 @@ CREATE OR REPLACE TABLE conformed.endpoints (
     threshold_comparator VARCHAR, threshold_value DOUBLE, threshold_unit VARCHAR,
     threshold_components JSON,
     analysable BOOLEAN,
+    response_criteria_id VARCHAR, response_criteria_match_method VARCHAR,
+    assessor_id VARCHAR, assessor_match_method VARCHAR,
     usdm_text VARCHAR,
     conformed_at TIMESTAMP
 )

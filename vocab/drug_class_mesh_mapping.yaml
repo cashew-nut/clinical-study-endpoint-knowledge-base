@@ -169,6 +169,15 @@ agent_names:
   "afatinib": egfr_inhibitor
   "dacomitinib": egfr_inhibitor
   "lazertinib": egfr_inhibitor
+  "mobocertinib": egfr_inhibitor
+  "sunvozertinib": egfr_inhibitor
+  "sotorasib": kras_g12c_inhibitor
+  "adagrasib": kras_g12c_inhibitor
+  "divarasib": kras_g12c_inhibitor
+  "olomorasib": kras_g12c_inhibitor
+  "garsorasib": kras_g12c_inhibitor
+  "glecirasib": kras_g12c_inhibitor
+  "fulzerasib": kras_g12c_inhibitor
   "cetuximab": egfr_inhibitor
   "panitumumab": egfr_inhibitor
   "crizotinib": alk_inhibitor

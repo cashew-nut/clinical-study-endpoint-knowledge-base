@@ -1,0 +1,87 @@
+# TREATMENT SETTINGS: where in the course of a cancer a treatment is given,
+# the facets that narrow an oncology indication ("adjuvant treatment of
+# resected EGFR-mutated NSCLC", "first-line metastatic NSCLC").
+#
+# Not an endpoint dimension: conform_row does not read it. Indications and
+# trial populations name these ids, so a precedent query can ask for
+# first-line or adjuvant trials across products.
+#
+#   kind: curative_intent (around surgery or definitive therapy) or
+#         line_of_therapy (advanced or metastatic disease, by line).
+
+version: 1
+dimension: treatment_setting
+terms:
+
+  - id: neoadjuvant
+    label: "Neoadjuvant"
+    inline_label: "neoadjuvant"
+    kind: curative_intent
+    definition: "Before surgery with curative intent, to shrink the tumour."
+    synonyms: ["neoadjuvant", "neo-adjuvant", "preoperative", "pre-operative"]
+
+  - id: perioperative
+    label: "Perioperative"
+    inline_label: "perioperative"
+    kind: curative_intent
+    definition: "Both before and after surgery (neoadjuvant then adjuvant)."
+    synonyms: ["perioperative", "peri-operative", "neoadjuvant and adjuvant", "neoadjuvant/adjuvant"]
+
+  - id: adjuvant
+    label: "Adjuvant"
+    inline_label: "adjuvant"
+    kind: curative_intent
+    definition: "After complete resection, to lower the risk of recurrence."
+    synonyms: ["adjuvant", "post-operative", "postoperative", "after tumor resection", "after tumour resection",
+               "following complete tumor resection", "following complete tumour resection"]
+
+  - id: consolidation
+    label: "Consolidation"
+    inline_label: "consolidation"
+    kind: curative_intent
+    definition: >-
+      After definitive chemoradiation without progression, in unresectable
+      locally advanced disease (PACIFIC).
+    synonyms: ["consolidation", "following chemoradiation", "following concurrent chemoradiation",
+               "after chemoradiotherapy", "following platinum-based chemoradiation"]
+
+  - id: first_line
+    label: "First line"
+    inline_label: "first-line"
+    kind: line_of_therapy
+    definition: "The first systemic treatment for advanced or metastatic disease."
+    synonyms: ["first-line", "first line", "1L", "front-line", "frontline", "previously untreated",
+               "treatment-naive", "treatment naive", "no prior systemic therapy"]
+
+  - id: maintenance
+    label: "Maintenance"
+    inline_label: "maintenance"
+    kind: line_of_therapy
+    definition: "Continued after induction without progression."
+    synonyms: ["maintenance", "switch maintenance", "continuation maintenance"]
+
+  - id: second_line
+    label: "Second line"
+    inline_label: "second-line"
+    kind: line_of_therapy
+    definition: "After progression on (or intolerance of) first-line treatment."
+    synonyms: ["second-line", "second line", "2L", "previously treated", "after prior therapy",
+               "progression on or after", "disease progression on or after"]
+
+  - id: later_line
+    label: "Third line or later"
+    inline_label: "third-line or later"
+    kind: line_of_therapy
+    definition: "After two or more prior lines of systemic therapy."
+    synonyms: ["third-line", "third line", "3L", "third-line or later", "at least two prior", "two or more prior",
+               "heavily pretreated"]
+
+match_precedence:
+  - perioperative
+  - neoadjuvant
+  - adjuvant
+  - consolidation
+  - maintenance
+  - later_line
+  - second_line
+  - first_line
