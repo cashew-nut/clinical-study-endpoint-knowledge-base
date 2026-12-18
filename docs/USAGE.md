@@ -581,7 +581,7 @@ and which of them the vocabulary does not yet recognise; and what share of
 uv run endpoints stats --measurement fev1
 uv run endpoints stats --measurement fev1 --form change_from_baseline --scale litres
 uv run endpoints stats --measurement fev1 --ta respiratory --phase 3
-uv run endpoints stats --measurement fev1 --org "GlaxoSmithKline,AstraZeneca" --since 2015-01-01
+uv run endpoints stats --measurement fev1 --org "GlaxoSmithKline,Boehringer Ingelheim" --since 2015-01-01
 uv run endpoints stats --measurement fev1,fvc --form change_from_baseline
 uv run endpoints stats --measurement fev1 --drug-class muscarinic_antagonist
 uv run endpoints stats --measurement fev1 --by drug-class

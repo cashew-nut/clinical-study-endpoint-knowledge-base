@@ -87,7 +87,7 @@ def fake_aact_con() -> duckdb.DuckDBPyConnection:
             ('NCT001', 'INDUSTRY', 'lead', 'Merck Sharp & Dohme LLC'),
             ('NCT001', 'NIH', 'collaborator', 'National Cancer Institute'),
             ('NCT002', 'INDUSTRY', 'lead', 'Genentech, Inc.'),
-            ('NCT003', 'INDUSTRY', 'lead', 'AstraZeneca')
+            ('NCT003', 'INDUSTRY', 'lead', 'Boehringer Ingelheim')
         """
     )
 
