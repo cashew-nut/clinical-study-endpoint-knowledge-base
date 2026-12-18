@@ -390,8 +390,10 @@ agent_names:
   "tildrakizumab": il23_inhibitor
   "mirikizumab": il23_inhibitor
   "dupilumab": il4_il13_inhibitor
-  "tralokinumab": il4_il13_inhibitor
-  "lebrikizumab": il4_il13_inhibitor
+  "tralokinumab": il13_inhibitor
+  "lebrikizumab": il13_inhibitor
+  "rocatinlimab": ox40_pathway_inhibitor
+  "amlitelimab": ox40_pathway_inhibitor
   "nemolizumab": il31_inhibitor
   "tofacitinib": jak_inhibitor
   "baricitinib": jak_inhibitor
@@ -444,6 +446,8 @@ agent_names:
   "benralizumab": il5_inhibitor
   "reslizumab": il5_inhibitor
   "tezepelumab": tslp_inhibitor
+  "itepekimab": il33_inhibitor
+  "tozorakimab": il33_inhibitor
   "roflumilast": pde4_inhibitor
   "ensifentrine": pde4_inhibitor
   "ivacaftor": cftr_modulator
