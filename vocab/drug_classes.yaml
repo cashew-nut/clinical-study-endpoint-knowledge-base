@@ -513,7 +513,20 @@ terms:
     kind: mechanism
     precedence: 104
     definition: "Blocks type 2 cytokine signalling through IL-4 receptor alpha or IL-13."
-    synonyms: ["il-4 inhibitor", "il-13 inhibitor", "il-4 receptor alpha antagonist"]
+    synonyms: ["il-4 inhibitor", "il-4 receptor alpha antagonist", "il-4/il-13 inhibitor"]
+
+  # A child of il4_il13_inhibitor: an antibody to IL-13 alone leaves IL-4
+  # signalling intact, and sponsors and regulators compare the two
+  # (tralokinumab and lebrikizumab against dupilumab), so endpoint precedent
+  # asks for the narrower class first and rolls up to the parent.
+  - id: il13_inhibitor
+    label: "IL-13 inhibitor"
+    inline_label: "an IL-13 inhibitor"
+    kind: mechanism
+    parent: il4_il13_inhibitor
+    precedence: 95
+    definition: "Antibody to interleukin-13 alone, leaving IL-4 signalling intact (tralokinumab, lebrikizumab)."
+    synonyms: ["il-13 inhibitor", "anti-il-13", "il13 inhibitor"]
 
   - id: jak_inhibitor
     label: "JAK inhibitor"
@@ -645,6 +658,22 @@ terms:
     precedence: 130
     definition: "Blocks thymic stromal lymphopoietin (tezepelumab)."
     synonyms: ["tslp inhibitor", "anti-tslp"]
+
+  - id: ox40_pathway_inhibitor
+    label: "OX40/OX40L pathway inhibitor"
+    inline_label: "an OX40 pathway inhibitor"
+    kind: mechanism
+    precedence: 131
+    definition: "Blocks the OX40 receptor or its ligand OX40L on T cells (rocatinlimab, amlitelimab)."
+    synonyms: ["ox40 inhibitor", "anti-ox40", "ox40l inhibitor", "anti-ox40l", "ox40 ligand inhibitor"]
+
+  - id: il33_inhibitor
+    label: "IL-33 pathway inhibitor"
+    inline_label: "an IL-33 pathway inhibitor"
+    kind: mechanism
+    precedence: 132
+    definition: "Blocks interleukin-33 or its receptor ST2 (itepekimab, tozorakimab)."
+    synonyms: ["il-33 inhibitor", "anti-il-33", "st2 antagonist", "anti-st2"]
 
   # --- mechanism: infectious disease --------------------------------------
 
