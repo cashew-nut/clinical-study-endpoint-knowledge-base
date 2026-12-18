@@ -214,6 +214,27 @@ def test_a_curated_agent_resolves_to_its_mechanism_and_its_modality(mapping):
     assert "small_molecule" not in matches  # the modality was already decided
 
 
+@pytest.mark.parametrize("name, expected", [
+    ("Lebrikizumab", "il13_inhibitor"),
+    ("Tralokinumab", "il13_inhibitor"),
+    ("Dupilumab", "il4_il13_inhibitor"),
+    ("Rocatinlimab", "ox40_pathway_inhibitor"),
+    ("Amlitelimab", "ox40_pathway_inhibitor"),
+    ("Itepekimab", "il33_inhibitor"),
+    ("Tozorakimab", "il33_inhibitor"),
+])
+def test_type_2_and_t_cell_antibodies_resolve_to_their_own_mechanism(mapping, name, expected):
+    """Endpoint precedent is asked by class: an IL-13 antibody is compared with
+    other IL-13 antibodies first, then with the IL-4/IL-13 family."""
+    matches = resolve_intervention(_intervention(name), mapping)
+    assert matches[expected][0] == "agent_name"
+
+
+def test_an_il13_antibody_rolls_up_to_the_il4_il13_family(vocab_docs):
+    terms = {t["id"]: t for t in vocab_docs["drug_class"]["terms"]}
+    assert terms["il13_inhibitor"]["parent"] == "il4_il13_inhibitor"
+
+
 def test_modality_falls_back_to_the_registry_type_only_when_the_name_is_silent(mapping):
     matches = resolve_intervention(_intervention("Carboplatin"), mapping)
     assert matches["platinum_chemotherapy"][0] == "agent_name"
